@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O resgate da imperatriz</title>
+<meta name="claude:search" content="Jogo 2D de samurai no estilo dos clássicos de plataforma cinematográfica como Prince of Persia. Corra, salte, escale, suba por cordas, escape de lâminas, pêndulos e labaredas e duele com katana em dez fases ilustradas, com chefes, prisioneiros para soltar e um mercador, até salvar a imperatriz. Joga-se com teclado ou botões na tela.">
+<meta name="description" content="Jogo gratuito de samurai para o navegador: dez fases, chefes, armadilhas e duelos de katana até salvar a imperatriz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="O resgate da imperatriz"><meta property="og:description" content="Dez fases, chefes e duelos de katana. Jogue no navegador, de graça."><meta property="og:image" content="https://jardelfgarcia.github.io/resgate-da-imperatriz/capa.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta name="theme-color" content="#14060e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a1020'/%3E%3Cpath d='M2 21Q11 16 16 6q5 10 14 15-14 5-28 0z' fill='%23f0c46a'/%3E%3Cpath d='M10 15q6 3 12 0' stroke='%23d8362a' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--tinta:#fff1d6;--rubro:#c9302a;--ouro:#ffcf73;--noite:#14060e;--laca:#2a0a14}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--noite);color:var(--tinta);font:500 16px/1.45 "Zen Kaku Gothic New",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#palco{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;container-type:inline-size;background:#000;flex:none;overflow:hidden}
+#tela{display:block;width:100%;height:100%;outline:0}
+#aviso{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);max-width:78%;padding:.55em 1.3em;border-radius:99px;background:rgb(20 6 14/.84);text-align:center;font-size:max(12px,1.9cqw);line-height:1.25;pointer-events:none;opacity:0;transition:opacity .25s}
+#aviso.ver{opacity:1}body:not(.jogando) #aviso{opacity:0;transition:none}#deite{display:none}
+#faixa{position:absolute;left:0;right:0;top:27%;text-align:center;pointer-events:none;opacity:0;text-shadow:0 .2cqw 1.4cqw #000,0 0 .5cqw #000}
+#faixa strong{display:block;font:400 max(24px,6.4cqw)/1.1 "Zen Antique",serif}#faixa span{color:var(--ouro);font-size:max(13px,2cqw)}
+#faixa.vai{animation:faixa 3s ease both}@keyframes faixa{0%{opacity:0;transform:translateY(1.4cqw)}16%,72%{opacity:1;transform:none}100%{opacity:0}}
+.painel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2cqw;padding:3.4cqw 4cqw}
+.centro{align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgb(26 8 18/.74),rgb(10 3 8/.92))}
+h1,h2,p{margin:0}h1,h2{font-family:"Zen Antique",serif;font-weight:400}
+h1{font-size:max(28px,7cqw);line-height:1;text-shadow:0 .3cqw 2cqw rgb(30 4 16/.9)}
+h2{font-size:max(22px,4.8cqw);line-height:1.08}
+p{font-size:max(13px,2.05cqw);max-width:38em}
+.ouro{color:var(--ouro)}
+#capa{align-items:flex-end;justify-content:flex-end}#capa h1{position:absolute;left:21cqw;top:4.6cqw;font-size:max(24px,6.6cqw)}
+.acoes{display:flex;flex-wrap:wrap;gap:1.1cqw;justify-content:center}#capa .acoes{justify-content:flex-end;max-width:66cqw}
+button{font:700 max(13px,1.85cqw)/1.15 "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--tinta);background:rgb(42 10 20/.92);border:1px solid rgb(255 207 115/.42);border-radius:.5em;padding:.78em 1.2em;min-height:min(44px,7cqw);cursor:pointer}
+button:hover:not(:disabled){background:#4a1424}button.forte{background:var(--rubro);border-color:#ff9a7a}button.forte:hover{background:#e2443a}
+button:focus-visible{outline:max(2px,.32cqw) solid var(--ouro);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+dl{display:grid;grid-template-columns:auto auto;gap:.62cqw 2.6cqw;margin:0;text-align:left;font-size:max(11.5px,1.85cqw);line-height:1.2}dt{color:var(--ouro);font-weight:700}dd{margin:0}
+#grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2cqw;width:100%}
+.fase{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}.fase canvas{width:100%;display:block;background:#1d0a12;aspect-ratio:16/9}.fase span{padding:.5em .4em;font-size:max(10px,1.45cqw);width:100%}
+#loja{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw;width:min(100%,76cqw)}
+.item{display:flex;flex-direction:column;align-items:center;gap:.3em;padding:1em .6em}.item strong{font:400 max(14px,2.3cqw)/1.1 "Zen Antique",serif}.item span{font-weight:500;font-size:max(11px,1.6cqw)}.item em{font-style:normal;color:var(--ouro)}
+#conversa{justify-content:flex-end;background:linear-gradient(rgb(10 3 8/0) 45%,rgb(10 3 8/.8))}
+.fala{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2.2cqw;background:rgb(26 8 18/.94);border:1px solid rgb(255 207 115/.42);border-radius:1.2cqw;padding:1.5cqw 2cqw}
+.fala canvas{width:max(64px,12cqw);aspect-ratio:1;border-radius:.8cqw}.fala strong{font:400 max(15px,2.5cqw)/1.2 "Zen Antique",serif;color:var(--ouro)}
+#final{align-items:flex-start;justify-content:flex-start;padding:7.4cqw 0 0 22cqw;gap:1.1cqw;text-shadow:0 .2cqw 1.2cqw #1a040e,0 0 .4cqw #1a040e}#final h2{max-width:8em}#final p{max-width:27cqw;font-size:max(11px,1.65cqw)}
+#btPausa{position:absolute;right:1.2cqw;top:1.2cqw;opacity:.75;padding:.45em .9em;min-height:0;display:none}
+.jogando #btPausa{display:block}
+#toque{display:none}
+@media(pointer:coarse){
+ #btPausa{min-height:40px}
+ .jogando #toque{display:flex;justify-content:space-between;align-items:flex-end;position:fixed;inset:auto 0 0;padding:12px max(12px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));pointer-events:none;z-index:2}
+ #toque div{display:grid;grid-template-columns:repeat(2,64px);gap:8px}
+ #toque button{pointer-events:auto;width:64px;height:58px;padding:0;font-size:14px;background:rgb(42 10 20/.66);touch-action:none}
+ #toque button.on{background:var(--rubro)}#toque .larga{width:136px;grid-column:span 2;height:44px}
+}
+@media(max-width:600px){#grade{gap:6px}.fala{grid-template-columns:auto minmax(0,1fr)}.fala button{grid-column:1/-1}}
+@media(orientation:portrait) and (pointer:coarse){#toque div{grid-template-columns:repeat(2,76px)}#toque button{width:76px;height:70px}#toque .larga{width:160px;height:58px}#toque{padding-bottom:9vh!important}}
+@media(orientation:portrait){body{justify-content:flex-start;padding-top:max(8vh,12px)}#palco{overflow:visible}#capa .acoes{position:absolute;top:calc(100% + 16px);left:12px;right:12px;max-width:none;justify-content:center;gap:10px}
+ #historia,#resultado,#fases,#controles,#conversa,#final,#morte,#pausa{inset:0 0 auto;min-height:100%;background-color:var(--noite)}#grade{grid-template-columns:repeat(2,minmax(0,1fr))}#final{padding:16px;top:100%;min-height:0}#final p{max-width:none}#final h2{max-width:none}.painel{gap:12px;padding:14px}#capa h1{font-size:7cqw}.jogando #deite{display:block;margin:18px 16px 0;text-align:center;opacity:.8}#fases{max-height:86vh;overflow-y:auto;justify-content:flex-start}}
+@media(pointer:coarse) and (orientation:landscape){.jogando #palco{width:min(calc(100vw - 304px),177.78vh)}}
+@media(prefers-reduced-motion:reduce){#faixa.vai{animation-timing-function:step-end}}
+</style></head><body>
+<div id="palco">
+ <canvas id="tela" width="1152" height="648" tabindex="-1" aria-label="Cena do jogo"></canvas>
+ <div id="faixa" aria-live="polite"></div><div id="aviso" role="status"></div>
+ <button id="btPausa" type="button">Pausa</button>
+ <section class="painel" id="capa"><h1>O resgate<br>da imperatriz</h1>
+  <div class="acoes"><button id="continuar" type="button" class="forte" hidden>Continuar</button><button id="novoN" type="button" class="forte">Jogar como samurai</button><button id="novoF" type="button">Aprendiz (mais fácil)</button><button id="fasesBt" type="button" hidden>Fases</button><button id="ajuda" type="button">Controles</button><button id="cheia" type="button">Tela cheia</button></div></section>
+ <section class="painel centro" id="controles" hidden><h2>Controles</h2>
+  <dl><dt>← →</dt><dd>Correr (com Shift, andar devagar)</dd><dt>↑</dt><dd>Saltar, subir em beiradas e cordas</dd><dt>↑ perto de algo</dt><dd>Conversar, puxar alavanca, entrar na porta</dd><dt>↓</dt><dd>Abaixar ou descer pela beirada</dd><dt>↓ correndo</dt><dd>Rolar por baixo de flechas e pêndulos</dd><dt>Espaço</dt><dd>Golpe: fere, quebra vasos e barreiras, corta flechas</dd><dt>C</dt><dd>Lançar kunai</dd><dt>↑ em luta</dt><dd>Defender o golpe de aviso amarelo</dd><dt>↓ em luta</dt><dd>Rolar para trás do inimigo (aviso vermelho)</dd><dt>P, M, R</dt><dd>Pausa, som, voltar ao santuário</dd></dl>
+  <button id="fechaAjuda" type="button" class="forte">Voltar</button></section>
+ <section class="painel centro" id="fases" hidden><h2>Fases</h2><div id="grade"></div><button id="fasesVolta" type="button">Voltar</button></section>
+ <section class="painel centro" id="historia" hidden><p class="ouro" id="hNum"></p><h2 id="hTit"></h2><p id="hTxt"></p><button id="hVai" type="button" class="forte">Começar a fase</button></section>
+ <section class="painel" id="conversa" hidden><div class="fala"><canvas id="cRetrato" width="220" height="220" aria-hidden="true"></canvas><div><strong id="cNome"></strong><p id="cTxt" aria-live="polite"></p></div><button id="cVai" type="button" class="forte">Continuar</button></div></section>
+ <section class="painel centro" id="resultado" hidden><h2 id="rTit"></h2><p id="rTxt"></p><p>O mercador da estrada oferece seus produtos. Você tem <strong class="ouro" id="rMoedas"></strong>.</p><div id="loja"></div><button id="rVai" type="button" class="forte">Próxima fase</button></section>
+ <section class="painel centro" id="pausa" hidden><h2>Pausa</h2><div class="acoes"><button id="volta" type="button" class="forte">Voltar ao jogo</button><button type="button" class="som">Desligar o som</button><button id="desiste" type="button">Sair para a capa</button></div></section>
+ <section class="painel centro" id="morte" hidden><h2>Você caiu</h2><p id="mTxt"></p><button id="renasce" type="button" class="forte">Tentar de novo</button></section>
+ <section class="painel" id="final" hidden><h2>A imperatriz está salva</h2><p>O império volta a respirar, e o seu nome será lembrado.</p><p class="ouro" id="fTxt"></p><button id="denovo" type="button" class="forte">Voltar à capa</button></section>
+</div>
+<p id="deite">Deite o celular para ver a cena maior.</p>
+<div id="toque" aria-label="Controles de toque"><div><button type="button" data-k="w">Devagar</button><button type="button" data-k="k">Kunai</button><button type="button" data-k="l">←</button><button type="button" data-k="r">→</button></div><div><button type="button" data-k="d">↓</button><button type="button" data-k="u">↑</button><button type="button" class="larga" data-k="a">Golpe</button></div></div>
