@@ -139,9 +139,9 @@ function frame(now){
   if(freeze>0)freeze-=real;else{game.slow=Math.max(0,game.slow-real);acc+=real*(game.slow>0?.35:1);while(acc>=1/60&&game.S&&(game.mode==='jogo'||game.mode==='morte')){acc-=1/60;tick(1/60);}}
   if(game.hintT>0&&(game.hintT-=real)<=0)say('',0);
  }
- if(game.mode==='historia')warm(game.S);
+ if(game.mode==='historia'||game.mode==='jogo'&&paceN%12===6)warm(game.S);
  // se o aparelho não acompanha, desenha com menos pontos
- if(game.mode==='jogo'&&(game.lvT+=real)>3){pace+=real;if(++paceN===150){if(pace/150>1/40&&slow<2){slow++;setQuality();game.lvT=0;}pace=paceN=0;}}else pace=paceN=0;
+ if(game.mode==='jogo'&&(game.lvT+=real)>3){if(real>.025)pace++;if(++paceN===150){if(pace>12&&slow<1.5){slow+=.5;setQuality();game.lvT=0;}pace=paceN=0;}}else pace=paceN=0;
  draw(real);music();requestAnimationFrame(frame);
 }
 function draw(dt){if(game.S)drawGame(game.S,dt);else drawCover(clock,dt,game.mode==='final');}

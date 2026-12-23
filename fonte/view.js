@@ -4,7 +4,7 @@ const cv=document.getElementById('tela'),g=cv.getContext('2d');
 let Q=3;                                                   // pixels por unidade do jogo
 const layer=(w,h,z=Q)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*z);c.height=Math.ceil(h*z);const k=c.getContext('2d');k.scale(z,z);k.lw=w;k.lh=h;return{c,k,w,h};};
 let slow=0;                                                // sobe quando o aparelho não acompanha, e a cena fica mais leve
-function setQuality(){const w=cv.clientWidth*(devicePixelRatio||1);const q=Math.max(2,(w>1250?4:3)-slow);if(q!==Q||cv.width!==VW*q){Q=q;cv.width=VW*Q;cv.height=VH*Q;scene=null;charC=null;coverC=null;shelf={};}}
+function setQuality(){const w=cv.clientWidth*(devicePixelRatio||1);const q=Math.max(2,(w>1700?4:w>1250?3.5:3)-slow);if(q!==Q||cv.width!==VW*q){Q=q;cv.width=VW*Q;cv.height=VH*Q;scene=null;charC=null;coverC=null;shelf={};}}
 /* desenhos repetidos ficam prontos em uma prateleira e são só copiados */
 let shelf={};
 function stock(k,id,x,y,w,h,fn,ox=0,oy=0){let s=shelf[id];if(!s){s=shelf[id]=layer(w,h);s.k.translate(-x,-y);fn(s.k);}k.drawImage(s.c,ox+x,oy+y,s.w,s.h);}
